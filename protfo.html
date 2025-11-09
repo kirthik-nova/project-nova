@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Tech — Web Design & Tech Solutions</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f9f9fc;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 8%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header img { width: 50px; height: 50px; }
+    header nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    header nav a:hover { color: #0077ff; }
+
+    .hero {
+      text-align: center;
+      padding: 80px 10%;
+      background: white;
+    }
+    .hero img {
+      width: 350px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 2rem; color: #111; }
+    .hero p {
+      max-width: 700px;
+      margin: 15px auto;
+      color: #555;
+    }
+    .hero .buttons { margin-top: 20px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 5px;
+      margin: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .btn-primary { background: #0077ff; color: white; }
+    .btn-outline { border: 1px solid #0077ff; color: #0077ff; }
+    .btn:hover { opacity: 0.85; }
+
+    section { padding: 60px 10%; }
+    section h2 { color: #0077ff; margin-bottom: 15px; }
+
+    #about p { max-width: 700px; color: #444; }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .project {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .mission-grid div {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .member {
+      background: white;
+      text-align: center;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .member img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    /* Contact section with icons + text */
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      text-align: center;
+    }
+
+    .contact-item img {
+      width: 40px;
+      height: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    .contact-item:hover img {
+      transform: scale(1.15);
+    }
+
+    .contact-item span {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111827;
+      color: #ddd;
+      font-size: 0.9rem;
+    }
+    /* Daily Goals Selection UI */
+#goalList li {
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: 0.25s;
+}
+
+#goalList li:hover {
+  background: #eef6ff;
+}
+
+#goalList li.selected {
+  background: #d9ebff;
+  border-left: 4px solid #0078ff;
+  font-weight: 600;
+}
+
+/* Custom checkbox goal UI */
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.goal-item:hover {
+  background: #eef6ff;
+}
+
+.check-box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #0078ff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: white;
+  cursor: pointer;
+}
+
+.check-box.selected {
+  background: #0078ff;
+  color: white;
+  font-weight: bold;
+}
+
+.goal-text {
+  flex: 1;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-area">
+      <img src="NT.jpeg" alt="Nova Tech Logo">
+    </div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#mission">Mission</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="NT.jpeg" alt="Nova Tech Logo">
+    <h1>We design beautiful websites and build robust tech solutions that grow businesses.</h1>
+    <p>Nova Tech is a web design and technology solutions studio focused on modern, performance-first websites and custom tools for startups and small businesses.</p>
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">See Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Us</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Nova Tech</h2>
+    <p><b>Founder:</b> Kirthik R</p><br><br>
+    <p>Nova Tech was founded to help small businesses and creators get beautiful, fast, and effective web experiences. We focus on user-centered design and maintainable engineering so your product performs today and can grow tomorrow.</p>
+    <br>
+    <P>At Nova Tech, we believe growth happens when ideas turn into action. We welcome both students and clients to join hands with us — students to learn and improve themselves, and clients to experience fresh, creative, and impactful solutions. Every project we take is more than just work — it’s a chance to innovate, collaborate, and make a difference. Together, we can create technology that not only solves problems but also inspires people to dream bigger and achieve more.</P>
+   <br> <p>Nova Tech is more than a company — it’s a platform where skills are developed and ideas come to life. We aim to create a space where students can learn, build, and grow through real-world projects, internships, and certificate courses designed to shape their future. For clients, we offer innovative, student-driven solutions built with passion and creativity. Together, we believe in turning potential into performance — inspiring everyone to take a step forward in learning, collaboration, and innovation.</p>
+</section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <h3>Business Site</h3>
+        <p>A responsive website for a local business with SEO optimization and content management tools.</p>
+      </div>
+      <div class="project">
+        <h3>E-commerce MVP</h3>
+        <p>Lightweight online store prototype with cart, checkout, and admin order view integration.</p>
+      </div>
+      <div class="project">
+        <h3>Portfolio & Blog</h3>
+        <p>Personal portfolio and blog site featuring markdown-based posts and clean design.</p>
+      </div>
+    </div>
+  </section>
+  <!-- 🟢 Nova Tech Daily Goals Section -->
+<section id="goals">
+  <h2>Daily Goals</h2>
+  <ul id="goalList"></ul>
+
+  <!-- Only owner sees this -->
+  <div id="editArea" style="display:none;">
+    <input type="text" id="newGoal" placeholder="Add a new goal">
+    <button onclick="addGoal()">Add</button>
+  </div>
+</section>
+
+<!-- Hidden Unlock Icon -->
+ <div id="unlock" onclick="unlockOwner()" title="Admin Login">⚙️</div>
+
+  <section id="mission">
+    <h2>Mission & Vision</h2>
+    <div class="mission-grid">
+      <div>
+        <h3>Mission</h3>
+        <p>To empower small businesses and creators with modern web design and reliable tech solutions that convert visitors into customers.</p>
+      </div>
+      <div>
+        <h3>Vision</h3>
+        <p>To become a trusted partner for growing ventures — delivering digital products that are beautiful, accessible, and built to scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>Our Team</h2>
+    <div class="team">
+      <div class="member">
+        <img src="nova-tech-logo.png" alt="Team Member">
+        <h4>Kirthik R</h4>
+        <p>Founder & Developer</p>
+      </div>
+      <div class="member">
+        <img src="bharat.jpeg" alt="Team Member">
+        <h4>Bharath Raj</h4>
+        <p>Creative Developer</p>
+      </div>
+      <div class="member">
+        <img src="jeba.jpg" alt="Team Member">
+        <h4>Jebason</h4>
+        <p>Pofessional Developer</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Updated Contact Section with icons and labels -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Get in touch with Nova Tech for collaborations, web design, or projects.</p>
+    <div class="contact-links">
+      <div class="contact-item">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=novatech.up@gmail.com" target="_blank" title="Email Nova Tech">
+          <img src="https://cdn-icons-png.flaticon.com/512/281/281769.png" alt="Gmail">
+        </a>
+        <span>Gmail</span>
+      </div>
+      <div class="contact-item">
+        <a href="https://www.linkedin.com/in/nova-tech-19b24b38b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" title="Connect on LinkedIn">
+          <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+        </a>
+        <span>LinkedIn</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Nova Tech — Web Design & Tech Solutions
+  </footer>
+
+ <script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  let goals = JSON.parse(localStorage.getItem('goals')) || [];
+  let selectedGoalIndex = null;
+
+  function renderGoals() {
+    const list = document.getElementById('goalList');
+    list.innerHTML = '';
+
+    goals.forEach((g, index) => {
+      const li = document.createElement('li');
+      li.className = "goal-item";
+
+      const checkbox = document.createElement('div');
+      checkbox.className = "check-box";
+
+      if (selectedGoalIndex === index) {
+        checkbox.classList.add("selected");
+        checkbox.textContent = "✔";
+      }
+
+      const text = document.createElement('span');
+      text.textContent = g;
+      text.className = "goal-text";
+
+      checkbox.onclick = () => {
+        selectedGoalIndex = index;
+        renderGoals();
+      };
+
+      li.appendChild(checkbox);
+      li.appendChild(text);
+      list.appendChild(li);
+    });
+  }
+
+  function addGoal() {
+    const goal = document.getElementById('newGoal').value.trim();
+    if (goal) {
+      goals.push(goal);
+      localStorage.setItem('goals', JSON.stringify(goals));
+      document.getElementById('newGoal').value = '';
+      renderGoals();
+    }
+  }
+
+  function deleteGoal() {
+    if (selectedGoalIndex !== null) {
+      goals.splice(selectedGoalIndex, 1);
+      localStorage.setItem('goals', JSON.stringify(goals));
+      selectedGoalIndex = null;
+      renderGoals();
+    } else {
+      alert("Select a goal using the checkbox first!");
+    }
+  }
+
+  function unlockOwner() {
+    const email = prompt("Enter admin email to unlock editing:");
+    if (email === "hi") {
+      document.getElementById('editArea').style.display = 'block';
+
+      if (!document.getElementById('deleteBtn')) {
+        const delBtn = document.createElement("button");
+        delBtn.id = "deleteBtn";
+        delBtn.innerText = "Delete Selected";
+        delBtn.style.marginLeft = "10px";
+        delBtn.onclick = deleteGoal;
+        document.getElementById('editArea').appendChild(delBtn);
+      }
+
+    } else {
+      alert("Access denied!");
+    }
+  }
+
+  renderGoals();
+</script>
+
+
+</body>
+</html>
